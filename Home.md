@@ -8,3 +8,5 @@ Welcome to the Ikala-Core wiki!
 [Main article](Event System)
 ##Logging
 [Main article](Logging)
+##GUI
+[Main article](GUI)
