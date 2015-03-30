@@ -6,5 +6,5 @@ Welcome to the Ikala-Core wiki!
 [Main article](Packages)
 ##Event System
 [Main article](Event System)
-
 ##Logging
+[Main article](Logging)
