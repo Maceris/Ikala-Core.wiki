@@ -5,3 +5,4 @@ Welcome to the Ikala-Core wiki!
 * [Event system](Event System)
 * [Logging](Logging)
 * [GUI](GUI)
+* [Utilities](Utilities)
