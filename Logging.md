@@ -21,6 +21,9 @@ Other levels that exist, but are for setting logger levels only (that is, no log
 
 The logger attempts to localize the logging levels, but falls back to the all caps English names if there is a problem.
 
+##Events
+There is a `Log` Event, that is fired when the logger determines a log should be recorded. It contains the String message to be logged. This is for packages interested in seeing logs, such as a console.
+
 #Logger
 The logger handles dispatch of logs. It uses static methods as no instancing is required, and due to the asynchronous nature of programs this is intended to support, it is designed to be safe for multi-threaded use. The logger can be created by the `Logging.create()` method and destroyed using the `Logging.destroy()` method. Status can be checked by calling `isInitialized()`.
 
