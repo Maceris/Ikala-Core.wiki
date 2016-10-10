@@ -48,3 +48,16 @@ Once loaded, packages can be enabled with the `enable` method or disabled with t
 
 ##Commands
 Package commands can be registered to packages with the `registerCommand(String command, Package owner)` method, and unregistered by command or by package. These commands are Strings that have some behavior associated with them. For example, the Package Manager might (does, in EN_US) register commands like `enable`, `reload`, or `help`. These commands may or may not have arguments, and each command can only be registered to one package (regardless of arguments). When a command is sent from one package to another, the intended recipient is the owning package, and the package sending that event is listed in the event, to be checked against permissions (W.I.P.).
+
+##Events
+The package system has several events that are fired for use by packages that find them relevant. These are: 
+* `PackageCommandSent` - A Package Command was sent. This contains the names of sender, recipient, and the command and associated arguments (if any). There is no guarantee that only the intended package will receive the message.
+* `PackageDisabled` - A package was disabled. Contains a pointer to the now-disabled package.
+* `PackageEnabled` - A package was enabled. Contains a pointer to the now-enabled package.
+* `PackageEvent` - Data sent from one package to another in String form. This contains the names of sender, recipient, and the message to transmit. There is no guarantee that only the intended package will receive the message.
+* `PackageLoaded` - A package was loaded (probably currently disabled). Contains a pointer to the now-loaded package.
+* `PackageUnloaded` - A package was loaded. Contains a pointer to the now-unloaded package, which might be the only remaining reference to the package.
+
+Notes:
+- It is entirely possible for some listener to, say, listen for `PackageUnloaded` and then load that package back into the system. These are to notify packages of changes to the package ecosystem, but just as packages can respond internally, they can also preform actions that undo whatever caused the event to be fired in the first place (such as enabling a package).
+- Package Commands and Events can also currently be fired by some package besides the Package Manager, and as such the sender should not strictly be trusted.
