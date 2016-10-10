@@ -1,4 +1,4 @@
-##Events
+#Events
 Events are used for transmitting data between the packages and for handling in-game events. Classes can register/unregister with the system to be informed of certain events. The events are dispatched from a queue using a thread devoted to the events.
 
 ##Custom events
@@ -30,9 +30,12 @@ Event listeners can have different priorities that determine what listeners get 
 * HIGHEST
 * MONITOR
 
+#Event Manager
+The Event Manager handles listeners and dispatching events. It has a single static instance that can be accessed by calling `EventManager.getInstance()` so that any part of the program can access the same event manager without having to pass around an instance everywhere. If none exists, or it has been destroyed with `EventManager.destoryInstance()`, one will be created.
+
 ##Registering Listeners
 In order for the listener to actually receive any events, it must first register with the Event Manager. 
-To do this, call the EventManager's `registerEventListeners(Listener listener)` method. For example,
+To do this, call the EventManager's `registerEventListeners(Listener listener)` method. To unregister listeners for a class, you can call  the `unregisterEventListeners(Listener listener)` method. For example,
 
     public class MyListener implements Listener {
       public MyListener() {
