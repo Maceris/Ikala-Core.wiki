@@ -1,13 +1,26 @@
-##Packages
+#Packages
 Packages are discreet subsystems that interact with each other to make up the server. They can be loaded, unloaded, enabled and disabled all while the program is running. This is similar to how package management works on some Linux systems. They each have a name (such as "console" or "event-manager"), which follow these naming rules:
+
 * Named something simple that describes what the package is and does
 * All lower case, using 'a'-'z', '0'-'9', and '-'
 * '-' is used for separating words instead of space
+
 Two packages may not have the same name. Each package has a version, and if there is a name collision trying to load a package, and the new package has a higher version, the old package will be unloaded and the new one loaded in its place. Otherwise the new package is not loaded at all.
 
-##Package management
+##Package state
+Packages have several states as defined below:
 
-##Package info
+* Loading - The package is currently in the process of loading into memory
+* Unloading - The package is currently being unloaded from memory, but still partially loaded
+* Enabling - The package is loaded but still in the process of enabling
+* Disabling - The package is loaded but in the process of disabling
+* Enabled - The package is fully enable and running. It can be used and interacted with at this point
+* Disabled - The package is fully disabled and inactive, but still loaded in memory
+* Pending removal - Has unloaded itself as much as possible, further unloading will be done outside the package.
+* Corrupted - There was some problem and it is in an unstable or invalid state. If the system cannot fix the problem, it will be removed.
+* Not loaded - The package is non-existent as far as the manager is aware.
+
+##Package info (W.I.P.)
 Packages that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
 This file contains several pieces of information necessary to properly load and use the plugin. The tags that are needed are as follows:
 * name
@@ -22,3 +35,16 @@ This file contains several pieces of information necessary to properly load and 
 * default-permission
 * permissions
 * prefix
+
+#Package Manager
+The package manager has a single static instance that can be accessed by the static  `PackageManager.getInstance()` method. If one has not been created, or was destroyed by the `PackageManager.destroyInstance()` method, one will be created to be returned. Methods exist for checking package states and getting packages by name among other things.
+
+##Package loading and unloading
+Packages can be loaded by calling `loadPackage(Package toLoad)` in the manager and passing an instance of an existing package. Support for adding plugins (packages as a jar file) from memory and filename is intended to be added.
+To unload a package, `unloadPackage(Package toUnload)` is called and passed a package instance, or `unloadPackage(String toUnload)` is called and passed the name of a package. These tend to return booleans representing the success or failure of the load/unload.
+
+##Package enabling and disabling
+Once loaded, packages can be enabled with the `enable` method or disabled with the `disable` method. These are passed either a package instance or String representing the package name to enable or disable. They return booleans based on whether or not the operation was successful.
+
+##Commands
+Package commands can be registered to packages with the `registerCommand(String command, Package owner)` method, and unregistered by command or by package. These commands are Strings that have some behavior associated with them. For example, the Package Manager might (does, in EN_US) register commands like `enable`, `reload`, or `help`. These commands may or may not have arguments, and each command can only be registered to one package (regardless of arguments). When a command is sent from one package to another, the intended recipient is the owning package, and the package sending that event is listed in the event, to be checked against permissions (W.I.P.).
