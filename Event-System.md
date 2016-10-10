@@ -21,6 +21,14 @@ or
     @EventHandler(priority = EventPriority.LOW)
     public void onEvent2(MyEvent e) {}
 
+##Event Priorities
+Event listeners can have different priorities that determine what listeners get events in what order. An important note about priority: Events with lower priority get events FIRST. The reason for this is that listeners with higher priority then have a chance to override any changes to the events, or cancellations/un-cancelations (not yet implemented),  made by lower priority listeners. Listeners with `LOWEST` through `HIGHEST` are allowed to modify or cancel (not yet implemented) events when applicable, but those with `MONITOR` should not change events at all. This priority is reserved strictly for observing the event after any other listeners have processed it, like for logging or debugging purposes. The different priorities, in order from low to high:
+* LOWEST
+* LOW
+* NORMAL
+* HIGH
+* HIGHEST
+* MONITOR
 
 ##Registering Listeners
 In order for the listener to actually receive any events, it must first register with the Event Manager. 
