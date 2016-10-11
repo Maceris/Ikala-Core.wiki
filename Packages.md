@@ -10,15 +10,15 @@ Two packages may not have the same name. Each package has a version, and if ther
 ##Package state
 Packages have several states as defined below:
 
-* Loading - The package is currently in the process of loading into memory
-* Unloading - The package is currently being unloaded from memory, but still partially loaded
-* Enabling - The package is loaded but still in the process of enabling
-* Disabling - The package is loaded but in the process of disabling
-* Enabled - The package is fully enable and running. It can be used and interacted with at this point
-* Disabled - The package is fully disabled and inactive, but still loaded in memory
-* Pending removal - Has unloaded itself as much as possible, further unloading will be done outside the package.
-* Corrupted - There was some problem and it is in an unstable or invalid state. If the system cannot fix the problem, it will be removed.
-* Not loaded - The package is non-existent as far as the manager is aware.
+* Loading (`LOADING`) - The package is currently in the process of loading into memory.
+* Unloading (`UNLOADING`) - The package is currently being unloaded from memory, but still partially loaded.
+* Enabling (`ENABLING`) - The package is loaded but still in the process of enabling.
+* Disabling (`DISABLING`) - The package is loaded but in the process of disabling.
+* Enabled (`ENABLED`) - The package is fully enable and running. It can be used and interacted with at this point.
+* Disabled (`DISABLED`) - The package is fully disabled and inactive, but still loaded in memory.
+* Pending removal (`PENDING_REMOVAL`) - Has unloaded itself as much as possible, further unloading will be done outside the package.
+* Corrupted (`CORRUPTED`) - There was some problem and it is in an unstable or invalid state. If the system cannot fix the problem, it will be removed.
+* Not loaded (`NOT_LOADED`) - The package is non-existent as far as the manager is aware.
 
 ##Package info (W.I.P.)
 Packages that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
