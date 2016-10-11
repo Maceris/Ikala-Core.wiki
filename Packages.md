@@ -1,5 +1,5 @@
 #Packages
-Packages are discreet subsystems that interact with each other to make up the server. They can be loaded, unloaded, enabled and disabled all while the program is running. This is similar to how package management works on some Linux systems. This can be thought of as a cross between OSGI bundles and plugins for the Bukkit server for the popular game Minecraft. They each have a name (such as "console" or "event-manager"), which follow these naming rules:
+Packages are discreet subsystems that interact with each other to make up the server. They can be loaded, unloaded, enabled and disabled all while the program is running. This is similar to how package management works on some Linux systems. This can be thought of as a cross between OSGI bundles and plugins in the Bukkit server for the popular game Minecraft. They each have a name (such as "console" or "event-manager"), which follow these naming rules:
 
 * Named something simple that describes what the package is and does
 * All lower case, using 'a'-'z', '0'-'9', and '-'
