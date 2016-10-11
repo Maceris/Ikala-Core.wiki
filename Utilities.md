@@ -1,7 +1,6 @@
 #Utility Classes
 There are several utility classes and methods in the library that provide some common functionalities for convenience.
-##Array operations
-The `ArrayOperations.convertToString(Object[] array)` method converts an array to a nicely formatted string (e.g. `[1,2,3]` or `["TX", "OK", "ND"]`). This uses the objects `toString()` method, which may or may not be pretty depending on if it is overridden or not.
+
 ##File operations
 The `FileUtils` class has several file-related static methods, that take some of the boilerplate out of file access and permissions. These are:
 * `createFile(String path, String filename)` - Creates a file in the given path, returns a boolean representing success.
@@ -26,3 +25,4 @@ Other methods or classes available are:
 * `BinaryTree` class (An AVL tree, for a generic `T` such that `<T extends Comparable<T>>`)
 * `IntegerTree` class (Binary Tree of Integers). Has a method for finding the smallest number that is not in the list.
 * `StringOperations` class that contains methods for counting occurrences of characters or sub-strings in a given string.
+* `ArrayOperations` class with a method for converting an array to a nicely formatted string (e.g. `[1,2,3]` or `["TX", "OK", "ND"]`). This uses the objects `toString()` method, so it may not pretty up the actual entries too much.
