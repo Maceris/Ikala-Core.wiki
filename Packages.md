@@ -20,6 +20,34 @@ Packages have several states as defined below:
 * Corrupted (`CORRUPTED`) - There was some problem and it is in an unstable or invalid state. If the system cannot fix the problem, it will be removed.
 * Not loaded (`NOT_LOADED`) - The package is non-existent as far as the manager is aware.
 
+##Package interface
+All packages need to implement the Package interface, which provides common methods for allowing code to be run at the appropriate place in the lifecycle.
+* `Set<Listener> getListeners()`
+    * Returns a list of listeners this package wants registered.
+    * This should return the same set every call.
+    * These are registered automatically when the package loads.
+    * These are unregistered automatically when the package unloads.
+* `String getName()`
+    * Returns the name of the package, as defined above.
+* `double getVersion()`
+    * Returns the version number of the package.
+* `boolean onDisable()`
+    * Called when the package is being disabled.
+    * Returns `true` on successful disable.
+    * Returns `false` if the package failed to disable.
+* `boolean onEnable()`
+    * Called when the package is being enabled.
+    * Returns `true` on successful enable.
+    * Returns `false` if the package failed to enable.
+* `boolean onLoad()`
+    * Called when the package is being loaded into memory.
+    * Returns `true` on successful load.
+    * Returns `false` if the package failed to load.
+* `boolean onUnload()`
+    * Called when the package is being unloaded from memory.
+    * Returns `true` on successful unload.
+    * Returns `false` if the package failed to unload.
+
 ##Package info (W.I.P.)
 Packages that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
 This file contains several pieces of information necessary to properly load and use the plugin. The tags that are needed are as follows:
