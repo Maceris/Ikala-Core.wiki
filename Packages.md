@@ -21,7 +21,8 @@ Packages have several states as defined below:
 * Not loaded (`NOT_LOADED`) - The package is non-existent as far as the manager is aware.
 
 ##Package interface
-All packages need to implement the Package interface, which provides common methods for allowing code to be run at the appropriate place in the lifecycle.
+All packages need to implement the Package interface, which provides common methods for allowing code to be run at the appropriate place in the lifecycle by the Package Manager. These are as follows:
+
 * `Set<Listener> getListeners()`
     * Returns a list of listeners this package wants registered.
     * This should return the same set every call.
