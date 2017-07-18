@@ -1,8 +1,8 @@
-#Logs
+# Logs
 Logs information and warnings. It defaults to the system output streams, but also is capable of outputting logging information to a console or files. Logging info has levels of importance, so what is shown in the output is customizable. Logs are dispatched from a queue using a thread devoted to that purpose.
 
 
-##Levels
+## Levels
 Logs can have different levels, based on significance. You can choose, for example, to only display logs describing program-breaking problems, or to display very fine detail about what is occurring in the program. The logger has a set Logging Level threshold, and any attempted logs that fall below that are ignored and not logged. The levels of logs are as follows (in increasing importance):
 
 * Finest (`FINEST`) - Highly detailed trace messages
@@ -21,16 +21,16 @@ Other levels that exist, but are for setting logger levels only (that is, no log
 
 The logger attempts to localize the logging levels, but falls back to the all caps English names if there is a problem.
 
-##Events
+## Events
 There is a `Log` Event, that is fired when the logger determines a log should be recorded. It contains the String message to be logged. This is for packages interested in seeing logs, such as a console.
 
-#Logger
+# Logger
 The logger handles dispatch of logs. It uses static methods as no instancing is required, and due to the asynchronous nature of programs this is intended to support, it is designed to be safe for multi-threaded use. The logger can be created by the `Logging.create()` method and destroyed using the `Logging.destroy()` method. Status can be checked by calling `isInitialized()`.
 
-##Logging info and errors
+## Logging info and errors
 The `Logging` class has several static methods, one for each logging level. Messages can be logged with `Logging.log(String origin, LogLevel level, String details)` if the logging level should be specified, or with the associated level method if it is known, such as `Logging.finer(String origin, String details)`. These methods add messages (when appropriate) into a queue for dispatch by an independent thread.
 
 Logs are displayed with level of the log, name provided as the origin of the log, and the contents of the log. By default it follows the format `[LEVEL] <ORIGIN> DETAILS`, but the prefixes (`[`, `<`) and postfixes (`]`, `>`) can be configured in the resource bundle.
 
-##Logging threshold
+## Logging threshold
 The logger has a set threshold value which determines what logs are ignored and what logs are dispatched. This can be set by the `Logging.setLogLevel(LogLevel newLevel)` method and checked with the `Logging.getLogLevel()` method.
