@@ -10,7 +10,7 @@ e.g.
 Classes that wish to listen for events should implement `Listener` 
 e.g. 
 `class MyListener implements Listener`
-Methods that listen for an event should be public and passed a single argument, which is assignable (extends) `Event`. This should have an annotation `@EventHandler` before the method. This is a normal priority by default, but you can specify the listener priority if you wish by specifying `@EventHandler(priority = EventPriority.HIGHEST)` or whatever priority you want.
+Methods that listen for an event should be public and passed a single argument, which is assignable (extends) `Event`. This should have an annotation `@EventHandler` before the method. This is executed in the default time, but you can specify the order of execution of the listener relative to others if you wish by specifying `@EventHandler(order = Order.LATEST)` or whatever level you want.
 e.g.
 
     @EventHandler
@@ -18,16 +18,16 @@ e.g.
 
 or
 
-    @EventHandler(priority = EventPriority.LOW)
+    @EventHandler(order = Order.EARLY)
     public void onEvent2(MyEvent e) {}
 
-## Event Priorities
-Event listeners can have different priorities that determine what listeners get events in what order. An important note about priority: Events with lower priority get events FIRST. The reason for this is that listeners with higher priority then have a chance to override any changes to the events, or cancellations/un-cancelations (not yet implemented),  made by lower priority listeners. Listeners with `LOWEST` through `HIGHEST` are allowed to modify or cancel (not yet implemented) events when applicable, but those with `MONITOR` should not change events at all. This priority is reserved strictly for observing the event after any other listeners have processed it, like for logging or debugging purposes. The different priorities, in order from low to high:
-* LOWEST
-* LOW
-* NORMAL
-* HIGH
-* HIGHEST
+## Event Order
+Event listeners with the same `Order` are executed in an arbitrary order, but all listeners in a level will be executed before any listener in a later level. The reason for having different levels for `Order` is that listeners that execute later have a chance to override any changes to the events, or cancellations/un-cancelations (not yet implemented), made by listeners which executed earlier. Earlier listeners also have a chance to change or cancel an event before others are informed of it. Listeners with order of `EARLIEST` through `LATEST` are allowed to modify or cancel (not yet implemented) events when applicable, but those with `MONITOR` should not change events at all as this level is reserved strictly for observing the event after any other listeners have processed it, like for logging or debugging purposes. The different priorities, in order from first to last executed:
+* EARLIEST
+* EARLY
+* DEFAULT
+* LATE
+* LATEST
 * MONITOR
 
 # Event Manager
