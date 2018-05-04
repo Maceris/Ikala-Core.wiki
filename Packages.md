@@ -19,6 +19,10 @@ Packages have several states as defined below:
 * Pending removal (`PENDING_REMOVAL`) - Has unloaded itself as much as possible, further unloading will be done outside the package.
 * Corrupted (`CORRUPTED`) - There was some problem and it is in an unstable or invalid state. If the system cannot fix the problem, it will be removed.
 * Not loaded (`NOT_LOADED`) - The package is non-existent as far as the manager is aware.
+* Discovered (`DISCOVERED`) - The package has been discovered, which means the system found it in a file, has loaded data about it, but has yet to check dependencies or start loading it up.
+* Dependencies Checking (`DEPS_CHECKING`) - The system is checking dependencies for the package, but has not determined whether or not dependencies are satisfied.
+* Dependencies Satisfied (`DEPS_SATISFIED`) - The system has checked for dependencies, and confirmed that all dependencies are satisfied. A package with no dependencies has all dependencies satisfied. A package with all dependencies either being loaded simultaneously or having been loaded previously also has its dependencies satisfied.
+* Dependencies Missing (`DEPS_MISSING`) - The package has dependencies which no currently loaded package, or package loaded simultaneously, satisfies. This will be reported and unloaded.
 
 ## Package interface
 All packages need to implement the Package interface, which provides common methods for allowing code to be run at the appropriate place in the lifecycle by the Package Manager. These are as follows:
@@ -71,6 +75,19 @@ The package manager has a single static instance that can be accessed by the sta
 ## Package loading and unloading
 Packages can be loaded by calling `loadPackage(Package toLoad)` in the manager and passing an instance of an existing package. Support for adding plugins (packages as a jar file) from memory and filename is intended to be added.
 To unload a package, `unloadPackage(Package toUnload)` is called and passed a package instance, or `unloadPackage(String toUnload)` is called and passed the name of a package. These tend to return booleans representing the success or failure of the load/unload.
+
+### Plugin Loading (W.I.P.)
+
+Packages are able to be loaded from files either individually or by loading all plugins in a folder at the same time. Since plugins can have dependencies, these must be resolved. If a plugin is missing its dependencies, it cannot load. The design decision was made to allow circular dependencies, as long as they are loaded together. The solution does require that the plugins play well together some, but if done correctly loops in dependency graphs should be handled. The general process is as follows:
+
+1. Find all the plugins you want to load (from the plugin folder, etc.)
+2. Load all the package info for the jars, mark them as `DISCOVERED`.
+3. Find leaf plugins, those with no dependencies. Mark all these `DEPS_SATISFIED`. Mark any plugins with dependencies `DEPS_CHECKING`.
+4. Resolve simple dependencies. Loop through all plugins once, if all dependencies are satisfied (`DISCOVERED`, loaded/enabled, `DEPS_SATISFIED`, generally existing in the system), mark it as `DEPS_SATISFIED` as well. If a plugin has unsatisfied dependencies, such as something `NOT_LOADED`, mark the plugin as `DEPS_MISSING`. If a plugin does not have missing dependencies, but it has dependencies that are either satisfied (see above) or also `DEPS_CHECKING`, just keep going.
+5. Handle loops/clusters. Go through all nodes still `DEPS_CHECKING` and build trees to check their dependencies. So for a node A, grab the dependencies A_deps. For every dependency n in A_deps, if n is satisfied and isn't `DEPS_MISSING`, ignore it. If n is `DEPS_CHECKING` and does not already exist in the tree (we don't want back edges) add it as a child of A. If n does not exist, or is `DEPS_MISSING`, then mark A and all parents (nodes which depend on A, if A isn't a root node) as `DEPS_MISSING` and move on to a new root node. This checks trees recursively so continue on children if they exist. If all n in A_deps are satisfied by the time they are done, A must also be `DEPS_SATISFIED` and is marked as so, recursing upwards. Once a root node has finished processing, a new one is chosen until no nodes exist that are `DEPS_CHECKING`.
+6. At this point, all plugins should either be `DEPS_SATISFIED` or `DEPS_MISSING`. Report all plugins that are missing dependencies and unload them.
+7. All plugins should now be `DEPS_SATISFIED`, so load them all. During the `onLoad()` method, plugins should deal with connecting to plugins that may be in a dependency loop.
+8. After all plugins have been loaded, now they can be enabled. At this point problems with loops should have been resolved enough that the plugins can start in any order.
 
 ## Package enabling and disabling
 Once loaded, packages can be enabled with the `enable` method or disabled with the `disable` method. These are passed either a package instance or String representing the package name to enable or disable. They return booleans based on whether or not the operation was successful.
