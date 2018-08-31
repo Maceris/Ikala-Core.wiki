@@ -11,7 +11,7 @@ These is a library of utilities that are intended to provide functionality that 
 A permission system and scripting system are in progress.
 
 ## Subsystems
-* [Packages](Packages)
+* [Plugins](Plugins)
 * [Event System](Event-System)
 * [Logging](Logging)
 * [GUI](GUI)
