@@ -26,7 +26,7 @@ Here is an example `build.xml` for building plugin jars.
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="Ikala-Console" default="compileTest" basedir=".">
+<project name="Ikala-Example" default="compileTest" basedir=".">
 	<!-- set global properties for this build -->
 	<property name="src.dir" location="src" />
 	<property name="test.dir" location="test" />
