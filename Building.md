@@ -44,14 +44,14 @@ Here is an example `build.xml` for building plugin jars.
 	<property name="verbose" value="true" />
 	
 	<!-- Load in the plugin name and version from plugin.yml -->
-	<loadproperties srcFile="plugin.yml">
+	<loadproperties srcFile="plugin.yml"  prefix="plugin">
 	    <filterchain>
 	        <linecontains>
 	            <contains value="name"/>
 	        </linecontains>
 	    </filterchain>
 	</loadproperties>
-	<loadproperties srcFile="plugin.yml">
+	<loadproperties srcFile="plugin.yml"  prefix="plugin">
 	    <filterchain>
 	        <linecontains>
 	            <contains value="version"/>
@@ -125,11 +125,11 @@ Here is an example `build.xml` for building plugin jars.
 		<!-- Create the distribution directory -->
 		<mkdir dir="${dist.dir}" />
 
-		<jar jarfile="${dist.dir}/${name}-${version}.jar" basedir="${build.dir}">
+		<jar jarfile="${dist.dir}/${plugin.name}-${plugin.version}.jar" basedir="${build.dir}">
 			<zipgroupfileset dir="${jars.bundled.dir}" includes="*.jar" />
 		</jar>
-		<jar jarfile="${dist.dir}/${name}-${version}-sources.jar" basedir="${src.dir}" />
-		<jar jarfile="${dist.dir}/${name}-${version}-javadoc.jar" basedir="${doc.dir}" />
+		<jar jarfile="${dist.dir}/${plugin.name}-${plugin.version}-sources.jar" basedir="${src.dir}" />
+		<jar jarfile="${dist.dir}/${plugin.name}-${plugin.version}-javadoc.jar" basedir="${doc.dir}" />
 	</target>
 
 	<target name="clean" description="clean up">
