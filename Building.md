@@ -77,8 +77,12 @@ Here is an example `build.xml` for building plugin jars.
 		</javac>
 		<copy verbose="${verbose}" todir="${build.dir}" preservelastmodified="false">
 			<fileset dir=".">
-				<include name="${src.dir}/**/*.properties" />
 				<include name="*.yml" />
+			</fileset>
+		</copy>
+		<copy verbose="${verbose}" todir="${build.dir}" preservelastmodified="false">
+			<fileset dir="${src.dir}">
+				<include name="**/*.properties" />
 			</fileset>
 		</copy>
 	</target>
