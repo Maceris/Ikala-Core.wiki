@@ -3,9 +3,20 @@
 Okay so the system is cool, but how do you actually use it?
 
 # Setting up a plugin
-A plugin will need the Ikala-Core library to compile.
+A plugin will need the Ikala-Core library to compile. The standard directory structure is laid out below:
 
-# Important files
+- **src/** (source goes here)
+- **test/** (test code goes here)
+- **bin/** (used during building)
+- **lib/** (libraries used)
+  - **plugins/** (needed for compilation, not included in distribution jars)
+  - **bundled/** (needed for compilation, included in distribution jar)
+  - **info/** (source and javadoc jars, for use in an IDE)
+  - **testing/** (needed for compiling/running test code)
+- **javadoc/** (javadoc is built here)
+- **dist/** (jars generated for distribution go here)
+- **build.xml** (or similar, for building)
+- **plugin.yml** (contains plugin information)
 
 # Setting up the build process
 
@@ -15,90 +26,112 @@ Here is an example `build.xml` for building plugin jars.
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="Ikala-Example" default="compileTest" basedir=".">
+<project name="Ikala-Console" default="compileTest" basedir=".">
 	<!-- set global properties for this build -->
-	<property name="src" location="src" />
-	<property name="test" location="test" />
-	<property name="build" location="bin" />
-	<property name="dist" location="Jars" />
-	<property name="doc" location="javadoc" />
-	<property name="lib.dir" location="include" />
-	<property name="packages" value="com.example.*" />
+	<property name="src.dir" location="src" />
+	<property name="test.dir" location="test" />
+	<property name="build.dir" location="bin" />
+	<property name="dist.dir" location="Jars" />
+	<property name="doc.dir" location="javadoc" />
+	<property name="jars.plugins.dir" location="lib/plugins" />
+	<property name="jars.bundled.dir" location="lib/bundled" />
+	<property name="jars.info.dir" location="lib/info" />
+	<property name="jars.test.dir" location="lib/testing" />
 
-	<!-- Set up paths for includes -->
-	<path id="classpath.base">
-		<pathelement location="${lib.dir}/ICore.jar" />
-		<!-- Include libraries here -->
-	</path>
-
-	<path id="classpath.test">
-		<pathelement location="${test}" />
-		<pathelement location="${src}" />
-		<path refid="classpath.base" />
-	</path>
+	<!-- some configuration -->
+	<property name="packages" value="com.ikalagaming.*" />
+	<property name="leavedebugsymbols" value="true" />
+	<property name="verbose" value="true" />
+	
+	<!-- Load in the plugin name and version from plugin.yml -->
+	<loadproperties srcFile="plugin.yml">
+	    <filterchain>
+	        <linecontains>
+	            <contains value="name"/>
+	        </linecontains>
+	    </filterchain>
+	</loadproperties>
+	<loadproperties srcFile="plugin.yml">
+	    <filterchain>
+	        <linecontains>
+	            <contains value="version"/>
+	        </linecontains>
+	    </filterchain>
+	</loadproperties>
+	
 
 	<target name="init">
 		<!-- Create the time stamp -->
 		<tstamp />
 		<!-- Create the build directory structure used by compile -->
-		<mkdir dir="${build}" />
+		<mkdir dir="${build.dir}" />
 	</target>
 
-	<target name="compile" depends="init" description="Compile the source">
-		<!-- Compile the java code from ${src} into ${build} -->
-		<javac srcdir="${src}" destdir="${build}" includeAntRuntime="false">
-			<classpath refid="classpath.base" />
+	<target name="compile" depends="init" description="compile the source">
+		<!-- Compile the java code from ${src.dir} into ${build.dir} -->
+		<javac srcdir="${src.dir}" destdir="${build.dir}" includeAntRuntime="false" debug="${leavedebugsymbols}">
+			<classpath>
+				<fileset dir="${jars.plugins.dir}" includes="*.jar" />
+				<fileset dir="${jars.bundled.dir}" includes="*.jar" />
+			</classpath>
 		</javac>
-		<!-- Copy over property files for localization -->
-		<copy verbose="${verbose}" todir="${build}" preservelastmodified="false">
-			<fileset dir="${src}">
-				<include name="**/*.properties" />
+		<copy verbose="${verbose}" todir="${build.dir}" preservelastmodified="false">
+			<fileset dir=".">
+				<include name="${src.dir}/**/*.properties" />
+				<include name="*.yml" />
 			</fileset>
 		</copy>
 	</target>
 
-	<target name="compileTest" depends="compile" description="Compile the JUnit tests">
-		<javac srcdir="${test}" destdir="${build}" includeAntRuntime="false">
-			<classpath refid="classpath.test" />
+	<target name="compileTest" depends="compile" description="compile the JUnit tests">
+		<javac srcdir="${test.dir}" destdir="${build.dir}" includeAntRuntime="false">
+			<classpath>
+				<fileset dir="${jars.plugins.dir}" includes="*.jar" />
+				<fileset dir="${jars.bundled.dir}" includes="*.jar" />
+				<fileset dir="${jars.test.dir}" includes="*.jar" />
+			</classpath>
 		</javac>
 	</target>
 
-	<target name="test" depends="compileTest"  description="Run all JUnit tests">
+	<target name="test" depends="compileTest" description="run JUnit tests">
 		<junit>
 			<classpath>
-				<pathelement location="${build}" />
-				<path refid="classpath.test" />
+				<pathelement location="${build.dir}" />
+				<fileset dir="${jars.plugins.dir}" includes="*.jar" />
+				<fileset dir="${jars.bundled.dir}" includes="*.jar" />
+				<fileset dir="${jars.test.dir}" includes="*.jar" />
 			</classpath>
 			<formatter type="brief" usefile="false" />
 			<batchtest>
-				<fileset dir="${test}" includes="**/Test*" />
+				<fileset dir="${test.dir}" includes="**/Test*" />
 			</batchtest>
 		</junit>
 	</target>
 
-	<target name="javadoc" description="Generate javadoc">
-		<javadoc access="package" author="true" destdir="${doc}" nodeprecated="false" nodeprecatedlist="false" noindex="false" nonavbar="false" notree="false" packagenames="${packages}" source="1.8" sourcepath="${src}" splitindex="true" use="true" version="true">
-			<classpath refid="classpath.base" />
+	<target name="javadoc" description="generate javadoc">
+		<javadoc access="package" author="true" destdir="${doc.dir}" nodeprecated="false" nodeprecatedlist="false" noindex="false" nonavbar="false" notree="false" packagenames="${packages}" source="1.8" sourcepath="${src.dir}" splitindex="true" use="true" version="true">
+			<classpath>
+				<fileset dir="${jars.plugins.dir}" includes="*.jar" />
+				<fileset dir="${jars.bundled.dir}" includes="*.jar" />
+			</classpath>
 		</javadoc>
 	</target>
 
-	<target name="dist" depends="compile,javadoc" description="Generate jars for distribution">
+	<target name="dist" depends="compile,javadoc" description="generate distribution jars">
 		<!-- Create the distribution directory -->
-		<mkdir dir="${dist}" />
-	
-		<!-- Creates the build, source, and javadoc jars -->
-		<jar jarfile="${dist}/ikala-example.jar" basedir="${build}">
-			<!-- Include all the library jars except javadoc, source, and Ikala-Core jars -->
-			<zipgroupfileset dir="${lib.dir}" includes="**/*.jar" excludes="**/*-javadoc.jar, **/*-sources.jar, **/ICore*.jar"/>
+		<mkdir dir="${dist.dir}" />
+
+		<jar jarfile="${dist.dir}/${name}-${version}.jar" basedir="${build.dir}">
+			<zipgroupfileset dir="${jars.bundled.dir}" includes="*.jar" />
 		</jar>
-		<jar jarfile="${dist}/ikala-example-sources.jar" basedir="${src}" />
-		<jar jarfile="${dist}/ikala-example-javadoc.jar" basedir="${doc}" />
+		<jar jarfile="${dist.dir}/${name}-${version}-sources.jar" basedir="${src.dir}" />
+		<jar jarfile="${dist.dir}/${name}-${version}-javadoc.jar" basedir="${doc.dir}" />
 	</target>
 
-	<target name="clean" description="Clean up">
-		<!-- Delete the build and dist directory trees -->
-		<delete dir="${build}" />
-		<delete dir="${dist}" />
+	<target name="clean" description="clean up">
+		<!-- Delete the ${build.dir} and ${dist.dir} directory trees -->
+		<delete dir="${build.dir}" />
+		<delete dir="${dist.dir}" />
 	</target>
 </project>
 ```
