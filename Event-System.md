@@ -1,5 +1,5 @@
 # Events
-Events are used for transmitting data between the [[packages|Packages]] and for handling in-game events. Classes can register/unregister with the system to be informed of certain events. The events are dispatched from a queue using a thread devoted to the events.
+Events are used for transmitting data between the [[plugins|Plugins]] and for handling in-game events. Classes can register/unregister with the system to be informed of certain events. The events are dispatched from a queue using a thread devoted to the events.
 
 ## Custom events
 Events should be in a class that extends `Event`. These have a name equal to the classes simple name, unless the name is overridden.
@@ -46,4 +46,6 @@ To do this, call the EventManager's `registerEventListeners(Listener listener)` 
     }
  
 ## Firing events
-Events can be fired by calling the EventManager's `fireEvent(Event event)` method with the event to dispatch to listeners. For example, `EventManager.getInstance().fireEvent(new MyEvent())`
+Events can be fired by calling the EventManager's `fireEvent(Event event)` method with the event to dispatch to listeners. For example, `EventManager.getInstance().fireEvent(new MyEvent())`.
+
+They can also be fired using the events `fire()` method, like `new MyEvent().fire()`.
