@@ -24,34 +24,35 @@ Plugins have several states as defined below:
 * Dependencies Satisfied (`DEPS_SATISFIED`) - The system has checked for dependencies, and confirmed that all dependencies are satisfied. A plugin with no dependencies has all dependencies satisfied. A plugin with all dependencies either being loaded simultaneously or having been loaded previously also has its dependencies satisfied.
 * Dependencies Missing (`DEPS_MISSING`) - The plugin has dependencies which no currently loaded plugin, or plugin loaded simultaneously, satisfies. This will be reported and unloaded.
 
-## Plugin interface
-All plugins need to implement the Plugin interface, which provides common methods for allowing code to be run at the appropriate place in the lifecycle by the Plugin Manager. These are as follows:
+## Plugin class
+All plugins need to extend the Plugin abstract class, which provides common methods for allowing code to be run at the appropriate place in the lifecycle by the Plugin Manager. These default methods do nothing but can be overridden in the subclass if you need to do something at any step of the lifecycle. These methods are as follows:
 
 * `Set<Listener> getListeners()`
     * Returns a list of listeners this plugin wants registered.
     * This should return the same set every call.
     * These are registered automatically when the plugin loads.
     * These are unregistered automatically when the plugin unloads.
-* `String getName()`
-    * Returns the name of the plugin, as defined above.
-* `double getVersion()`
-    * Returns the version number of the plugin.
+    * Default method returns an empty list, unless overridden.
 * `boolean onDisable()`
     * Called when the plugin is being disabled.
     * Returns `true` on successful disable.
     * Returns `false` if the plugin failed to disable.
+    * Default method returns does nothing and returns `true`, unless overridden.
 * `boolean onEnable()`
     * Called when the plugin is being enabled.
     * Returns `true` on successful enable.
     * Returns `false` if the plugin failed to enable.
+    * Default method returns does nothing and returns `true`, unless overridden.
 * `boolean onLoad()`
     * Called when the plugin is being loaded into memory.
     * Returns `true` on successful load.
     * Returns `false` if the plugin failed to load.
+    * Default method returns does nothing and returns `true`, unless overridden.
 * `boolean onUnload()`
     * Called when the plugin is being unloaded from memory.
     * Returns `true` on successful unload.
     * Returns `false` if the plugin failed to unload.
+    * Default method returns does nothing and returns `true`, unless overridden.
 
 ## Plugin info (W.I.P.)
 Plugins that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
@@ -72,7 +73,7 @@ This file contains several pieces of information necessary to properly load and 
 # Plugin Manager
 The plugin manager has a single static instance that can be accessed by the static `PluginManager.getInstance()` method. If one has not been created, or was destroyed by the `PluginManager.destroyInstance()` method, one will be created to be returned. Methods exist for checking plugin states and getting plugins by name among other things.
 
-## Plugin loading and unloading
+## Plugin loading and unloading (deprecated)
 Plugins can be loaded by calling `loadPlugin(Plugin toLoad)` in the manager and passing an instance of an existing plugin. Support for adding plugins (plugins as a jar file) from memory and filename is intended to be added.
 To unload a plugin, `unloadPlugin(Plugin toUnload)` is called and passed a plugin instance, or `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These tend to return booleans representing the success or failure of the load/unload.
 
