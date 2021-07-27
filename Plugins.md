@@ -56,19 +56,17 @@ All plugins need to extend the Plugin abstract class, which provides common meth
 
 ## Plugin info (W.I.P.)
 Plugins that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
-This file contains several pieces of information necessary to properly load and use the plugin. The tags that are needed are as follows:
-* name
-* version
-* main
-* commands
-* depend
-* soft-depend
-* load-before
-* description
-* authors
-* default-permission
-* permissions
-* prefix
+This file contains several pieces of information necessary to properly load and use the plugin. The tags are below
+
+| Tag               | Type         | Required? | Description                                                                    | Example                                 |
+|-------------------|--------------|-----------|--------------------------------------------------------------------------------|-----------------------------------------|
+| main-class        | String       | Yes       | The fully qualified name of the class that extends Plugin                      | com.ikalagaming.graphics.GraphicsPlugin |
+| name              | String       | Yes       | The unique name of the plugin                                                  | Ikala-Console                           |
+| version           | String       | Yes       | The version of the plugin in Semantic Versioning Specification (SemVer) format | 0.1.0                                   |
+| authors           | List<String> | No        | A list of authors of the plugin, used to give credit to developers             | [Maceris, Boddypen]                     |
+| dependencies      | List<String> | No        | A list of plugins this plugin requires in order to run                         | [example, Second-Example]               |
+| description       | String       | No        | The short human-friendly description of what the plugin does                   | A console for viewing logs              |
+| soft-dependencies | List<String> | No        | A list of dependencies that are desired but not required to run                | [Ikala-Permissions]                     |
 
 # Plugin Manager
 The plugin manager has a single static instance that can be accessed by the static `PluginManager.getInstance()` method. If one has not been created, or was destroyed by the `PluginManager.destroyInstance()` method, one will be created to be returned. Methods exist for checking plugin states and getting plugins by name among other things.
