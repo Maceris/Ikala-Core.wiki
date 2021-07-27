@@ -1,4 +1,0 @@
-# Console
-## Output
-## Input
-## Events
