@@ -2,7 +2,7 @@
 Plugins are discrete subsystems that interact with each other to make up the server. They can be loaded, unloaded, enabled and disabled all while the program is running. This is similar to how plugin management works on some Linux systems. This can be thought of as a cross between OSGI bundles and plugins in the Bukkit server for the popular game Minecraft. They each have a name (such as "console" or "event-manager"), which follow these naming rules:
 
 * Named something simple that describes what the plugin is and does
-* All lower case, using 'a'-'z', '0'-'9', and '-'
+* Using 'a'-'z', 'A'-'Z', '0'-'9', '_', and '-'. In regex form that's "^[a-zA-Z0-9_-]+$"
 * '-' is used for separating words instead of space
 
 Two plugins may not have the same name. Each plugin has a version, and if there is a name collision trying to load a plugin, and the new plugin has a higher version, the old plugin will be unloaded and the new one loaded in its place. Otherwise the new plugin is not loaded at all.
