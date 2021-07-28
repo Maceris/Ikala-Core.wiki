@@ -29,9 +29,7 @@ The logger handles dispatch of logs. It uses static methods as no instancing is 
 Because the core library exports Lombok, the logger can also be set up for a class using an annotation like `@CustomLog(topic = "PluginName")`. This will create a static logger that will automatically log all messages using the prefix supplied.
 
 ## Logging info and errors
-The `Logging` class has several static methods, one for each logging level. Messages can be logged with `Logging.log(String origin, LogLevel level, String details)` if you need to set the origin, log level, and details yourself. Log messages (if at a sufficient log level) are inserted into a queue for dispatch by an independent thread.
-
-There is also a logger factory, which can provide `Logger` objects that provide utility methods for each log level which know the origin, like `fine(String details)` or `severe(String details)`. If using the `@CustomLog(topic = "PluginName")` annotation on a class, a static Logger will automatically be created for that class and called `log`.
+There is a logger factory, which can provide `Logger` objects that provide methods to create logs for each log level which know the origin, like `fine(String details)` or `severe(String details)`. If using the `@CustomLog(topic = "PluginName")` annotation on a class, a static Logger will automatically be created for that class and called `log`.
 
 Logs are displayed with level of the log, name provided as the origin of the log, and the contents of the log. By default it follows the format `[LEVEL] <ORIGIN> DETAILS`, but the prefixes (`[`, `<`) and postfixes (`]`, `>`) can be configured in the resource bundle.
 
