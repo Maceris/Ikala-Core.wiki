@@ -80,13 +80,12 @@ To unload a plugin, `unloadPlugin(Plugin toUnload)` is called and passed a plugi
 Plugins are able to be loaded from files either individually or by loading all plugins in a folder at the same time. Since plugins can have dependencies, these must be resolved. If a plugin is missing its dependencies, it cannot load. The design decision was made to allow circular dependencies, as long as they are loaded together. The solution does require that the plugins play well together some, but if done correctly loops in dependency graphs should be handled. The general process is as follows:
 
 1. Find all the plugins you want to load (from the plugin folder, etc.)
-2. Load all the plugin info for the jars, mark them as `DISCOVERED`.
-3. Find leaf plugins, those with no dependencies. Mark all these `DEPS_SATISFIED`. Mark any plugins with dependencies `DEPS_CHECKING`.
-4. Resolve simple dependencies. Loop through all plugins once, if all dependencies are satisfied (`DISCOVERED`, loaded/enabled, `DEPS_SATISFIED`, generally existing in the system), mark it as `DEPS_SATISFIED` as well. If a plugin has unsatisfied dependencies, such as something `NOT_LOADED`, mark the plugin as `DEPS_MISSING`. If a plugin does not have missing dependencies, but it has dependencies that are either satisfied (see above) or also `DEPS_CHECKING`, just keep going.
-5. Handle loops/clusters. Go through all nodes still `DEPS_CHECKING` and build trees with no back edges to check their dependencies to use in determining if any plugins dependencies are satisfied or not, no matter how messy the dependency graph is.
-6. At this point, all plugins should either be `DEPS_SATISFIED` or `DEPS_MISSING`. Report all plugins that are missing dependencies and unload them.
-7. All plugins should now be `DEPS_SATISFIED`, so load them all. During the `onLoad()` method, plugins should deal with connecting to plugins that may be in a dependency loop.
-8. After all plugins have been loaded, now they can be enabled. At this point problems with loops should have been resolved enough that the plugins can start in any order.
+2. Load all the plugin info for the jars, determine what their dependencies are
+3. Find plugins with no dependencies. Mark them `DEPS_SATISFIED`. Mark any plugins with dependencies as `DEPS_CHECKING`
+4. Go through all nodes still checking, build dependency trees to check dependencies. If any dependencies are missing, the missing dependencies propagate up the tree. Anything left that has all dependencies present, even if they are cyclic, is marked `DEPS_SATISFIED`.
+5. At this point, all plugins being loaded should either be `DEPS_SATISFIED` or `DEPS_MISSING`. Report all plugins that are missing dependencies and unload them.
+6. All plugins should now be `DEPS_SATISFIED`, so load them all. During the `onLoad()` method, plugins should deal with connecting to plugins that may be in a dependency loop.
+7. After all plugins have been loaded, now they can be enabled. At this point problems with loops should have been resolved enough that the plugins can start in any order.
 
 ## Plugin enabling and disabling
 Once loaded, plugins can be enabled with the `enable` method or disabled with the `disable` method. These are passed either a plugin instance or String representing the plugin name to enable or disable. They return booleans based on whether or not the operation was successful.
