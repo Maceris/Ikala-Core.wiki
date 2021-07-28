@@ -29,7 +29,9 @@ The logger handles dispatch of logs. It uses static methods as no instancing is 
 Because the core library exports Lombok, the logger can also be set up for a class using an annotation like `@CustomLog(topic = "PluginName")`. This will create a static logger that will automatically log all messages using the prefix supplied.
 
 ## Logging info and errors
-There is a logger factory, which can provide `Logger` objects that provide methods to create logs for each log level which know the origin, like `fine(String details)` or `severe(String details)`. It also has a method where the log level is a parameter, `log(LogLevel level, String details)`. If using the `@CustomLog(topic = "PluginName")` annotation on a class, a static Logger will automatically be created for that class and called `log`.
+There is a logger factory, which can provide `Logger` objects that provide methods to create logs for each log level which know the origin, like `fine(String details)` or `severe(String details)`. It also has a method where the log level is a parameter, `log(LogLevel level, String details)`. 
+
+If using the `@CustomLog(topic = "PluginName")` annotation on a class, a static Logger will automatically be created for that class and called `log`. This will require a `lombok.config` file with the entry `lombok.log.custom.declaration = com.ikalagaming.logging.Logger com.ikalagaming.logging.LoggerFactory.getLogger(TOPIC)`.
 
 Logs are displayed with level of the log, name provided as the origin of the log, and the contents of the log. By default it follows the format `[LEVEL] <ORIGIN> DETAILS`, but the prefixes (`[`, `<`) and postfixes (`]`, `>`) can be configured in the resource bundle.
 
