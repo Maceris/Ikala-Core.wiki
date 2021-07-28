@@ -71,11 +71,11 @@ This file contains several pieces of information necessary to properly load and 
 # Plugin Manager
 The plugin manager has a single static instance that can be accessed by the static `PluginManager.getInstance()` method. If one has not been created, or was destroyed by the `PluginManager.destroyInstance()` method, one will be created to be returned. Methods exist for checking plugin states and getting plugins by name among other things.
 
-## Plugin loading and unloading (deprecated)
-Plugins can be loaded by calling `loadPlugin(Plugin toLoad)` in the manager and passing an instance of an existing plugin. Support for adding plugins (plugins as a jar file) from memory and filename is intended to be added.
-To unload a plugin, `unloadPlugin(Plugin toUnload)` is called and passed a plugin instance, or `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These tend to return booleans representing the success or failure of the load/unload.
+## Plugin loading and unloading
+Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager. Support for adding plugins individually in progress.
+To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload.
 
-### Plugin Loading (W.I.P.)
+### Plugin Loading
 
 Plugins are able to be loaded from files either individually or by loading all plugins in a folder at the same time. Since plugins can have dependencies, these must be resolved. If a plugin is missing its dependencies, it cannot load. The design decision was made to allow circular dependencies, as long as they are loaded together. The solution does require that the plugins play well together some, but if done correctly loops in dependency graphs should be handled. The general process is as follows:
 
