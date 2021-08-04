@@ -24,4 +24,3 @@ Other methods or classes available are:
 * `BinaryTree` class (An AVL tree, for a generic `T` such that `<T extends Comparable<T>>`)
 * `IntegerTree` class (Binary Tree of Integers). Has a method for finding the smallest number that is not in the list.
 * `StringOperations` class that contains methods for counting occurrences of characters or sub-strings in a given string.
-* `ArrayOperations` class with a method for converting an array to a nicely formatted string (e.g. `[1,2,3]` or `["TX", "OK", "ND"]`). This uses the objects `toString()` method, so it may not pretty up the actual entries too much.
