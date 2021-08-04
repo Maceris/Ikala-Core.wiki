@@ -8,7 +8,8 @@ Plugins are discrete subsystems that interact with each other to make up the ser
 Two plugins may not have the same name. Each plugin has a version, and if there is a name collision trying to load a plugin, and the new plugin has a higher version, the old plugin will be unloaded and the new one loaded in its place. Otherwise the new plugin is not loaded at all.
 
 ## Plugin state
-Plugins have several states as defined below:
+
+Plugins have many possible states as defined below:
 
 * Loading (`LOADING`) - The plugin is currently in the process of loading into memory.
 * Unloading (`UNLOADING`) - The plugin is currently being unloaded from memory, but still partially loaded.
@@ -54,7 +55,7 @@ All plugins need to extend the Plugin abstract class, which provides common meth
     * Returns `false` if the plugin failed to unload.
     * Default method returns does nothing and returns `true`, unless overridden.
 
-## Plugin info (W.I.P.)
+## Plugin info
 Plugins that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
 This file contains several pieces of information necessary to properly load and use the plugin. The tags are below
 
@@ -72,8 +73,9 @@ This file contains several pieces of information necessary to properly load and 
 The plugin manager has a single static instance that can be accessed by the static `PluginManager.getInstance()` method. If one has not been created, or was destroyed by the `PluginManager.destroyInstance()` method, one will be created to be returned. Methods exist for checking plugin states and getting plugins by name among other things.
 
 ## Plugin loading and unloading
-Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager. Support for adding plugins individually in progress.
+Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager, or `loadPlugin(String path, String name)`.
 To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload.
+You tell if a plugin is loaded from the manager using the `isLoaded(String name)` method.
 
 ### Plugin Loading
 
@@ -88,7 +90,8 @@ Plugins are able to be loaded from files either individually or by loading all p
 7. After all plugins have been loaded, now they can be enabled. At this point problems with loops should have been resolved enough that the plugins can start in any order.
 
 ## Plugin enabling and disabling
-Once loaded, plugins can be enabled with the `enable` method or disabled with the `disable` method. These are passed either a plugin instance or String representing the plugin name to enable or disable. They return booleans based on whether or not the operation was successful.
+Once loaded, plugins can be enabled with the `enable(String name)` method or disabled with the `disable(String name)` method. These are passed a String representing the plugin name to enable or disable. They return booleans based on whether or not the operation was successful.
+You tell if a plugin is loaded from the manager using the `isEnabled(String name)` method.
 
 ## Commands
 Plugin commands can be registered to plugins with the `registerCommand(String command, Plugin owner)` method, and unregistered by command or by plugin. These commands are Strings that have some behavior associated with them. For example, the Plugin Manager might (does, in EN_US) register commands like `enable`, `reload`, or `help`. These commands may or may not have arguments, and each command can only be registered to one plugin (regardless of arguments). When a command is sent from one plugin to another, the intended recipient is the owning plugin, and the plugin sending that event is listed in the event, to be checked against permissions (W.I.P.).
