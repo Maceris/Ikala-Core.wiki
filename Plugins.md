@@ -77,23 +77,15 @@ Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager,
 To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload.
 You tell if a plugin is loaded from the manager using the `isLoaded(String name)` method.
 
+### Plugin Loading
+
+Plugins are able to be loaded from files either individually or by loading all plugins in a folder at the same time. Since plugins can have dependencies, these must be resolved. If a plugin is missing any dependencies it cannot load, but missing soft dependencies won't prevent loading. The design decision was made to allow circular dependencies, as long as they are loaded together. The solution does require that the plugins play well together some, but if done correctly loops in dependency graphs should be handled.
+
 ### Load order
 
 Plugins load order is randomized. However, if a plugin specifies dependencies or soft dependencies, those will load before it does. Cyclic dependencies are loaded in an arbitrary order, although an attempt is made to follow the order specified by dependencies as much as possible. 
 
 Essentially from a technical point of view, any plugins (that have not been discarded yet) are shuffled and then loaded according to a topological sort based on what dependencies (hard or soft) they list, where cycles are turned into Directed Acyclic Graphs by arbitrarily ignoring back edges.
-
-### Plugin Loading
-
-Plugins are able to be loaded from files either individually or by loading all plugins in a folder at the same time. Since plugins can have dependencies, these must be resolved. If a plugin is missing its dependencies, it cannot load. The design decision was made to allow circular dependencies, as long as they are loaded together. The solution does require that the plugins play well together some, but if done correctly loops in dependency graphs should be handled. The general process is as follows:
-
-1. Find all the plugins you want to load (from the plugin folder, etc.)
-2. Load all the plugin info for the jars, determine what their dependencies are
-3. Find plugins with no dependencies. Mark them `DEPS_SATISFIED`. Mark any plugins with dependencies as `DEPS_CHECKING`
-4. Go through all nodes still checking, build dependency trees to check dependencies. If any dependencies are missing, the missing dependencies propagate up the tree. Anything left that has all dependencies present, even if they are cyclic, is marked `DEPS_SATISFIED`.
-5. At this point, all plugins being loaded should either be `DEPS_SATISFIED` or `DEPS_MISSING`. Report all plugins that are missing dependencies and unload them.
-6. All plugins should now be `DEPS_SATISFIED`, so load them all. During the `onLoad()` method, plugins should deal with connecting to plugins that may be in a dependency loop.
-7. After all plugins have been loaded, now they can be enabled. At this point problems with loops should have been resolved enough that the plugins can start in any order.
 
 ## Plugin enabling and disabling
 Once loaded, plugins can be enabled with the `enable(String name)` method or disabled with the `disable(String name)` method. These are passed a String representing the plugin name to enable or disable. They return booleans based on whether or not the operation was successful.
