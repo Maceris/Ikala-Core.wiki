@@ -1,5 +1,5 @@
 # Plugins
-Plugins are discrete subsystems that interact with each other to make up the server. They can be loaded, unloaded, enabled and disabled all while the program is running. This is similar to how plugin management works on some Linux systems. This can be thought of as a cross between OSGI bundles and plugins in the Bukkit server for the popular game Minecraft. They each have a name (such as "console" or "event-manager"), which follow these naming rules:
+Plugins are discrete subsystems that interact with each other to make up a program. They can be loaded, unloaded, enabled and disabled all while the program is running. This can expose API's to other plugins like a DLL, manipulate the way the program runs using the event or scripting systems, etc. They each have a name (such as "console" or "Jims-Inventory2"), which follow these naming rules:
 
 * Named something simple that describes what the plugin is and does
 * Using 'a'-'z', 'A'-'Z', '0'-'9', '_', and '-'. In regex form that's "^[a-zA-Z0-9_-]+$"
@@ -9,7 +9,7 @@ Two plugins may not have the same name. Each plugin has a version, and if there 
 
 ## Plugin state
 
-Plugins have many possible states as defined below:
+Plugins have many possible states as defined below, and can be retrieved by the Plugin Manager's `getPluginState(String name)` method, but most state queries can be answered by the more general `isLoaded(String name)` and `isEnabled(String name)` methods.
 
 * Loading (`LOADING`) - The plugin is currently in the process of loading into memory.
 * Unloading (`UNLOADING`) - The plugin is currently being unloaded from memory, but still partially loaded.
@@ -75,7 +75,6 @@ The plugin manager has a single static instance that can be accessed by the stat
 ## Plugin loading and unloading
 Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager, or `loadPlugin(String path, String fileName)`.
 To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload.
-You tell if a plugin is loaded from the manager using the `isLoaded(String name)` method.
 
 ### Plugin Loading
 
@@ -89,7 +88,6 @@ Essentially from a technical point of view, any plugins (that have not been disc
 
 ## Plugin enabling and disabling
 Once loaded, plugins can be enabled with the `enable(String name)` method or disabled with the `disable(String name)` method. These are passed a String representing the plugin name to enable or disable. They return booleans based on whether or not the operation was successful.
-You tell if a plugin is loaded from the manager using the `isEnabled(String name)` method.
 
 ## Commands
 Plugin commands can be registered to plugins with the `registerCommand(String command, Plugin owner)` method, and unregistered by command or by plugin. These commands are Strings that have some behavior associated with them. For example, the Plugin Manager might (does, in EN_US) register commands like `enable`, `reload`, or `help`. These commands may or may not have arguments, and each command can only be registered to one plugin (regardless of arguments). When a command is sent from one plugin to another, the intended recipient is the owning plugin, and the plugin sending that event is listed in the event, to be checked against permissions (W.I.P.).
