@@ -77,6 +77,12 @@ Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager,
 To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload.
 You tell if a plugin is loaded from the manager using the `isLoaded(String name)` method.
 
+### Load order
+
+Plugins load order is randomized. However, if a plugin specifies dependencies or soft dependencies, those will load before it does. Cyclic dependencies are loaded in an arbitrary order, although an attempt is made to follow the order specified by dependencies as much as possible. 
+
+Essentially from a technical point of view, any plugins (that have not been discarded yet) are shuffled and then loaded according to a topological sort based on what dependencies (hard or soft) they list, where cycles are turned into Directed Acyclic Graphs by arbitrarily ignoring back edges.
+
 ### Plugin Loading
 
 Plugins are able to be loaded from files either individually or by loading all plugins in a folder at the same time. Since plugins can have dependencies, these must be resolved. If a plugin is missing its dependencies, it cannot load. The design decision was made to allow circular dependencies, as long as they are loaded together. The solution does require that the plugins play well together some, but if done correctly loops in dependency graphs should be handled. The general process is as follows:
