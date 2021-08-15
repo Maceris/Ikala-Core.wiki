@@ -73,7 +73,7 @@ This file contains several pieces of information necessary to properly load and 
 The plugin manager has a single static instance that can be accessed by the static `PluginManager.getInstance()` method. If one has not been created, or was destroyed by the `PluginManager.destroyInstance()` method, one will be created to be returned. Methods exist for checking plugin states and getting plugins by name among other things.
 
 ## Plugin loading and unloading
-Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager, or `loadPlugin(String path, String fileName)`.
+Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager, `loadPlugin(String path, String pluginName)`, or `loadPlugins(String path, String pluginName)`.
 To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload.
 
 ### Plugin Loading
