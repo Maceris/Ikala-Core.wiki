@@ -54,6 +54,9 @@ All plugins need to extend the Plugin abstract class, which provides common meth
     * Returns `true` on successful unload.
     * Returns `false` if the plugin failed to unload.
     * Default method returns does nothing and returns `true`, unless overridden.
+* `void onUpgrade(String lastVersion)`
+    * Called when a plugin loads with a version newer than previously used.
+    * Passed the last version used, or if never loaded before, 0.0.0 is assumed as the last used.
 
 ## Plugin info
 Plugins that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
@@ -74,7 +77,7 @@ The plugin manager has a single static instance that can be accessed by the stat
 
 ## Plugin loading and unloading
 Plugins can be loaded by calling `loadAllPlugins(String folder)` in the manager, `loadPlugin(String path, String pluginName)`, or `loadPlugins(String path, String pluginName)`.
-To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload.
+To unload a plugin, `unloadPlugin(String toUnload)` is called and passed the name of a plugin. These return booleans representing the success or failure of the load/unload. When unloading a plugin, any plugins that depend on it are disabled and then unloaded first (recursively).
 
 ### Plugin Loading
 
@@ -87,7 +90,7 @@ Plugins load order is randomized. However, if a plugin specifies dependencies or
 Essentially from a technical point of view, any plugins (that have not been discarded yet) are shuffled and then loaded according to a topological sort based on what dependencies (hard or soft) they list, where cycles are turned into Directed Acyclic Graphs by arbitrarily ignoring back edges.
 
 ## Plugin enabling and disabling
-Once loaded, plugins can be enabled with the `enable(String name)` method or disabled with the `disable(String name)` method. These are passed a String representing the plugin name to enable or disable. They return booleans based on whether or not the operation was successful.
+Once loaded, plugins can be enabled with the `enable(String name)` method or disabled with the `disable(String name)` method. These are passed a String representing the plugin name to enable or disable. They return booleans based on whether or not the operation was successful. When disabling a plugin, any plugins that depend on it are disabled first (recursively).
 
 ## Commands
 Plugin commands can be registered to plugins with the `registerCommand(String command, Plugin owner)` method, and unregistered by command or by plugin. These commands are Strings that have some behavior associated with them. For example, the Plugin Manager might (does, in EN_US) register commands like `enable`, `reload`, or `help`. These commands may or may not have arguments, and each command can only be registered to one plugin (regardless of arguments). When a command is sent from one plugin to another, the intended recipient is the owning plugin, and the plugin sending that event is listed in the event, to be checked against permissions (W.I.P.).
