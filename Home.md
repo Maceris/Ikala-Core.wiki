@@ -9,7 +9,6 @@ This is a framework for building modular plugin-based applications. This include
 
 ## Subsystems
 * [Event System](Event-System)
-* [Logging](Logging)
 * [Plugins](Plugins)
 * [Utilities](Utilities)
 
