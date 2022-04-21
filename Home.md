@@ -14,9 +14,6 @@ This is a framework for building modular plugin-based applications. This include
 
 # Using the framework
 
-## Building
-The framework uses Ant to build, the latest version is recommended. To build a usable jar, run `ant dist`. The main jar, as well as javadoc and source jars for development, will be generated in the `dist` folder. The main jar can be run from command line or used as a library for development. You can also run `ant test` to compile and run the unit tests.
-
 ## Running
 The jar file (`Ikala-Core-1.0.0.jar` or similar) should be moved to a folder of your choosing, and can be run from command line as `java -jar Ikala-Core-1.0.0.jar`. There are some command line flags that can be provided for things like specifying localization, and full command line help text can be viewed by running `java -jar Ikala-Core-1.0.0.jar --help`.
 
