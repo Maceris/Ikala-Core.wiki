@@ -34,6 +34,9 @@ All plugins need to extend the Plugin abstract class, which provides common meth
     * These are registered automatically when the plugin loads.
     * These are unregistered automatically when the plugin unloads.
     * Default method returns an empty list, unless overridden.
+* `String getName()`
+    * Returns the name of the plugin.
+    * This method MUST be implemented by each plugin, no default exists.
 * `boolean onDisable()`
     * Called when the plugin is being disabled.
     * Returns `true` on successful disable.
@@ -57,6 +60,10 @@ All plugins need to extend the Plugin abstract class, which provides common meth
 * `void onUpgrade(String lastVersion)`
     * Called when a plugin loads with a version newer than previously used.
     * Passed the last version used, or if never loaded before, 0.0.0 is assumed as the last used.
+* `void saveDefaultConfig()`
+    * Called by the launcher after plugins are enabled.
+    * Writes default configurations to disk.
+    * Should be overridden if you need to create additional configurations.
 
 ## Plugin info
 Plugins that are imported from .jar files must have a `plugin.yaml` file included in the root of the jar file. 
