@@ -4,6 +4,7 @@ Libraries included in the builds, their license types, and where info can be fou
 
 | Library    | License Type | Website                                |
 |------------|--------------|----------------------------------------|
+| antlr 4    | BSD          | https://www.antlr.org/                 |
 | awaitility | Apache 2.0   | http://www.awaitility.org/             |
 | gson       | Apache 2.0   | https://github.com/google/gson         |
 | jsemver    | MIT          | https://github.com/zafarkhaja/jsemver  |
