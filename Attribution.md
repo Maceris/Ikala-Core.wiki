@@ -1,6 +1,6 @@
 # Attribution
 
-Libraries included in the builds, their license types, and where info can be found about them are included below. The actual licenses are included in the `licenses` folder, which is bundled into builds.
+Libraries included in the builds, their license types, and where info can be found about them are included below. The actual licenses are included in the `docs/licenses` folder, which is bundled into builds.
 
 | Library    | License Type | Website                                |
 |------------|--------------|----------------------------------------|
