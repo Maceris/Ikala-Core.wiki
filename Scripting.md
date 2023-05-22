@@ -4,6 +4,9 @@ Scripts are a single file (or string), with exactly one script per file. There a
 
 # Language
 ## Blocks
+
+Blocks can be places essentially anywhere, like in Java.
+
 ## Casting
 
 Casting is done like `(desired type) expression`, for example `(string) 14`. This is only possible for primitive (to the scripting language) types.
@@ -17,6 +20,28 @@ Rules for casting to each type:
 * `string` - All values are converted directly to a string using their default formatting.
 
 ## Conditionals
+
+We have if/else and ternaries.
+
+```
+if (x == 1) {
+
+}
+else if (x == 2) {
+
+}
+else {
+
+}
+```
+
+For ternaries, it's `boolean ? <value if true> : <value if false>`. For example
+
+```
+boolean b = true;
+int x = b ? 2 : 3; // results in a value of 2
+```
+
 ## Do While Loop
 ## Expressions
 ### Assignment
@@ -30,7 +55,26 @@ Rules for casting to each type:
 ### Exit
 ## For Loop
 ## Labels
+
+You can place labels anywhere statements go, in the format `name_here:`, where name_here is any valid identifier. Label names start with a letter, and can contain letters, numbers, and underscores.
+
 ### goto
+
+We use `goto` in order to jump to a label, in the format `goto labelname;`. Execution will immediately jump to the statement following the label.
+
+```
+TRY_AGAIN:
+
+if (x < 2) {
+  goto TRY_AGAIN;
+} else {
+  goto elsewhere;
+}
+// ...
+elsewhere:
+
+```
+
 ## Switch
 ## Types
 
@@ -44,7 +88,7 @@ There are 5 primitive types. These types are:
 
 ## Variables
 
-Variables can be created with any primitive type or reference type, and there are array versions of both. You can just declare a variable, or initialize it.
+Variables can be created with any primitive type or reference type, and there are array versions of both. You can just declare a variable, or declare and initialize it. Variable names start with a letter, and can contain letters, numbers, and underscores.
 
 Reference types can be any identifier, as this is more of a reference for the programmer than actual Java types. Array types can have an arbitrary number of indices and are only for reference, as we cannot index into arrays in the scripts.
 
@@ -61,6 +105,5 @@ boolean b = 1 > 2 || false
 int[][][][] numbers;
 java.lang.Boolean pathName;
 ```
-
 
 ## While Loop
