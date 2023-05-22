@@ -5,7 +5,15 @@ Scripts are a single file (or string), with exactly one script per file. There a
 # Language
 ## Blocks
 
-Blocks can be places essentially anywhere, like in Java.
+Blocks can be places essentially anywhere, like in Java. Most conditionals and loops use blocks, but you can just have loose blocks in the code for whatever reason.
+
+```
+if (true) {
+   // this is a block
+}
+
+{ /* let's put an extra block here */ }
+```
 
 ## Casting
 
@@ -43,17 +51,55 @@ int x = b ? 2 : 3; // results in a value of 2
 ```
 
 ## Do While Loop
+
+```
+do {
+  // contents
+} while (condition);
+```
+
 ## Expressions
+
+### Arithmetic
+
+We have the arithmetic operators `+` (binary and prefix), `-` (binary and prefix), `*`, `/`, `%`, `++` (prefix and suffix), and `--` (prefix and suffix).
+
 ### Assignment
-### Conditional
+
+We have the assignment operators `=`, `+=`, `-=`, `*=`, `/=`, and `%=`.
+
+### Equality
+
+We have the equality operators `==`, and `!=`.
+
 ### Logical
-### Mathematical
+
+We have the logical operators `!`, `||`, and `&&`.
+
 ### Relational
+
+we have the relational operators `<`, `<=`, `>`, and `>=`.
+
 ## Flow Control
 ### Break
+
+Any loop or switch statement can have a `break;` that will exit the loop. We do not have labeled breaks, but we do have arbitrary goto so these are not required.
+
 ### Continue
+
+Any loop or switch statement can have a `continue;` that will skip the rest of the loop body.
+
 ### Exit
+
+At any point you can use the `exit;` instruction to end execution of the script.
+
 ## For Loop
+
+```
+for (/* initializer */; /* conditional */; /* increment */) {}
+// You can have a comma separated list of statement expressions too
+for (int i = 0; i < 10; i++, x+= 10) {}
+```
 ## Labels
 
 You can place labels anywhere statements go, in the format `name_here:`, where name_here is any valid identifier. Label names start with a letter, and can contain letters, numbers, and underscores.
@@ -107,3 +153,9 @@ java.lang.Boolean pathName;
 ```
 
 ## While Loop
+
+```
+while (condition) {
+
+}
+```
