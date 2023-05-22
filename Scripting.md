@@ -122,6 +122,20 @@ elsewhere:
 ```
 
 ## Switch
+
+```
+switch (x) {
+  case 1:
+    break;
+  case 2:
+    // fall through
+  case 3:
+    doSomething();
+  default:
+    break;
+}
+```
+
 ## Types
 
 There are 5 primitive types. These types are:
@@ -156,6 +170,5 @@ java.lang.Boolean pathName;
 
 ```
 while (condition) {
-
 }
 ```
