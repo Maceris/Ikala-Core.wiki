@@ -62,7 +62,7 @@ do {
 
 ### Arithmetic
 
-We have the arithmetic operators `+` (binary and prefix), `-` (binary and prefix), `*`, `/`, `%`, `++` (prefix and suffix), and `--` (prefix and suffix).
+We have the arithmetic operators `+` (binary and prefix), `-` (binary and prefix), `*`, `/`, `%`, `++` (prefix and suffix), and `--` (prefix and suffix). If we can calculate the result of an expression at compile time, we will and replace the expression with a constant.
 
 ### Assignment
 
@@ -74,7 +74,7 @@ We have the equality operators `==`, and `!=`.
 
 ### Logical
 
-We have the logical operators `!`, `||`, and `&&`.
+We have the logical operators `!`, `||`, and `&&`. If we can calculate the result of or simplify an expression at compile time, we will. Expressions like `true && x` will be replaced with `x`, and something like `x || true` would be replaced by `true`, and x is never evaluated.
 
 ### Relational
 
