@@ -8,6 +8,14 @@ Scripts are a single file (or string), with exactly one script per file. There a
 
 Casting is done like `(desired type) expression`, for example `(string) 14`. This is only possible for primitive (to the scripting language) types.
 
+Rules for casting to each type:
+
+* `int` - Numbers are cast using java explicit casting. `true` booleans are 1, `false` are 0. Strings are parsed to an integer, but if that fails then the value is set to 0.
+* `char` - Numbers are cast using java explicit casting. `true` booleans are 1.0, `false` are 0.0. Strings are parsed to an integer, then cast to a character, but if that fails then the value is set to 0.
+* `double` - Numbers are cast using java explicit casting. `true` booleans are 1.0, `false` are 0.0. Strings are parsed to an integer, but if that fails then the value is set to 0.0.
+* `boolean` - For numbers, 0 is considered false, and anything else is considered true. For strings, empty strings and null are false, everything else is true.
+* `string` - All values are converted directly to a string using their default formatting.
+
 ## Conditionals
 ## Do While Loop
 ## Expressions
