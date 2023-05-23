@@ -78,7 +78,7 @@ We have the logical operators `!`, `||`, and `&&`. If we can calculate the resul
 
 ### Relational
 
-we have the relational operators `<`, `<=`, `>`, and `>=`.
+we have the relational operators `<`, `<=`, `>`, and `>=`. If we can calculate the result of or simplify an expression at compile time, we will. Expressions comparing the same variable, like `x <= x`, and expressions comparing constants of the same type will be simplified to constants.
 
 ## Flow Control
 ### Break
