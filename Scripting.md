@@ -154,12 +154,14 @@ Reference types can be any identifier, as this is more of a reference for the pr
 
 If we say `Player player;`, that is a valid declaration but player will be considered a generic object internally. If we say `Player player = getPlayer();`, and that method returns a real object, we will remember the actual runtime type if possible.
 
+You can initialize a numerical type with any type that will automatically be cast to that type, but doing something like assigning an int to a char requires an explicit cast.
+
 Examples:
 
 ```
 int x;
 double y = 1.0;
-char a = 1, b = 2, c = 'd';
+char a = 'a', b = 'x', c = 'd';
 string test = "testing";
 boolean b = 1 > 2 || false
 int[][][][] numbers;
