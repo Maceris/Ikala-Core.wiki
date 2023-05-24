@@ -123,6 +123,8 @@ elsewhere:
 
 ## Switch
 
+Switch statements have fall-through unless break statements are used. There may not be more than 1 default case, and all of the cases must match the type of expression exactly. For example, we cannot have a double expression but integer cases.
+
 ```
 switch (x) {
   case 1:
