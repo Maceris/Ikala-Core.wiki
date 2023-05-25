@@ -121,6 +121,15 @@ elsewhere:
 
 ```
 
+## Method calls
+
+Any `public static` method that has been registered with the `ScriptManager` (`ScriptManager.registerClass(class)`) can be called from the script using it's name. Additionally any public methods on an object can be called on that object.
+
+```
+ExampleObject obj = getExampleObject();
+obj.setAge(45);
+```
+
 ## Switch
 
 Switch statements have fall-through unless break statements are used. There may not be more than 1 default case, and all of the cases must match the type of expression exactly. For example, we cannot have a double expression but integer cases.
