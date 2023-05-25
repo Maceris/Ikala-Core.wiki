@@ -74,7 +74,7 @@ We have the equality operators `==`, and `!=`.
 
 ### Logical
 
-We have the logical operators `!`, `||`, and `&&`. If we can calculate the result of or simplify an expression at compile time, we will. Expressions like `true && x` will be replaced with `x`, and something like `x || true` would be replaced by `true`, and x is never evaluated.
+We have the logical operators `!`, `||`, and `&&`. If we can calculate the result of or simplify an expression at compile time, we will. We don't short circuit, however part of an expression could be optimized out. For example, expressions like `true && x` will be replaced with `x`, and something like `x || true` would be replaced by `true`, so x is never evaluated.
 
 ### Relational
 
