@@ -123,7 +123,7 @@ elsewhere:
 
 ## Method calls
 
-Any `public static` method that has been registered with the `ScriptManager` (`ScriptManager.registerClass(class)`) can be called from the script using it's name. Additionally any public methods on an object can be called on that object.
+Any `public static` method that has been registered with the `ScriptManager` (`ScriptManager.registerClass(class)`) can be called from the script using it's name. Additionally any public methods on an object can be called on that object. Should we fail to find the method you tried to call, the script will halt since we can no longer guarantee it has a reasonable state going forward.
 
 ```
 ExampleObject obj = getExampleObject();
