@@ -50,6 +50,8 @@ boolean b = true;
 int x = b ? 2 : 3; // results in a value of 2
 ```
 
+Ternaries do not allow `null` for both values, though you may use it for one. This is to avoid too much type information being lost, and it is also redundant.
+
 ## Do While Loop
 
 ```
