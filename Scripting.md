@@ -66,6 +66,8 @@ do {
 
 We have the arithmetic operators `+` (binary and prefix), `-` (binary and prefix), `*`, `/`, `%`, `++` (prefix and suffix), and `--` (prefix and suffix). If we can calculate the result of an expression at compile time, we will and replace the expression with a constant.
 
+The `++` and `--` operators are only valid for numeric variables.
+
 ### Assignment
 
 We have the assignment operators `=`, `+=`, `-=`, `*=`, `/=`, and `%=`.
