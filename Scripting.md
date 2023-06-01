@@ -2,6 +2,8 @@
 
 Scripts are a single file (or string), with exactly one script per file. There are no classes, methods, or memory allocations (in terms of `new`) in the scripts. Other than that, the syntax and usage is very similar to Java.
 
+They can be run using `ScriptManager.runScript(String script)` or `ScriptManager.runScript(File script)`.
+
 # Language
 ## Blocks
 
@@ -128,6 +130,12 @@ elsewhere:
 ## Method calls
 
 Any `public static` method that has been registered with the `ScriptManager` (`ScriptManager.registerClass(class)`) can be called from the script using it's name. Additionally any public methods on an object can be called on that object. Should we fail to find the method you tried to call, the script will halt since we can no longer guarantee it has a reasonable state going forward.
+
+There are a couple special methods that are reserved, `yield()` and `yield(String tag)`. These are used to yield (stop) execution of the script until something else in the main program resumes them using `ScriptManager.resume()` and `ScriptManager.resume(String tag)` respectively. 
+
+Anything that calls `yield()` will act as if execution returned normally from a void method, but will not continue to execute until `ScriptManager.resume()` is called. Using a tag behaves similarly, but only resumes when the same tag is resumed. Multiple scripts may yield on the same (or lack of) tag, and will all resume at the same time. 
+
+So if we call `yield("Dialogue")` from a script, it will stop executing until something calls `ScriptManager.resume("Dialogue")`. This allows us to do things like set up a dialogue window in a script, then show it and wait indefinitely for the player to make a choice on the UI, then immediately resume executing the script once an option is selected.
 
 ```
 ExampleObject obj = getExampleObject();
