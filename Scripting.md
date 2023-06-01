@@ -181,6 +181,8 @@ If we say `Player player;`, that is a valid declaration but player will be consi
 
 You can initialize a numerical type with any type that will automatically be cast to that type, but doing something like assigning an int to a char requires an explicit cast.
 
+Variables may be marked `final`, but this is currently ignored.
+
 Examples:
 
 ```
