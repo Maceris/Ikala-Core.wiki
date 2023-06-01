@@ -146,6 +146,8 @@ obj.setAge(45);
 
 Switch statements have fall-through unless break statements are used. There may not be more than 1 default case, and all of the cases must match the type of expression exactly. For example, we cannot have a double expression but integer cases.
 
+If you need to call a method to switch on, you should store it in a variable and then switch on the variable, so that the program is clear what type the response is expected to be.
+
 ```
 switch (x) {
   case 1:
