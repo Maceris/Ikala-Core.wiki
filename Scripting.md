@@ -112,7 +112,7 @@ You can place labels anywhere statements go, in the format `name_here:`, where n
 
 ### goto
 
-We use `goto` in order to jump to a label, in the format `goto labelname;`. Execution will immediately jump to the statement following the label.
+We use `goto` in order to jump to a label, in the format `goto labelname;`. Execution will immediately jump to the statement following the label. This follows rules like C++, in that you cannot jump past initialization (including declarations) of a variable. You can still jump into a block if you don't skip any declarations, or backwards over a declaration so it runs again.
 
 ```
 TRY_AGAIN:
