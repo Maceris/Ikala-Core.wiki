@@ -17,4 +17,12 @@ This is a framework for building modular plugin-based applications. This include
 ## Running
 The jar file (`Ikala-Core-1.0.0.jar` or similar) should be moved to a folder of your choosing, and can be run from command line as `java -jar Ikala-Core-1.0.0.jar`. There are some command line flags that can be provided for things like specifying localization, and full command line help text can be viewed by running `java -jar Ikala-Core-1.0.0.jar --help`.
 
-When the program is run from command line, it will set up standard folders in the directory it is in like `plugins`. Within the plugin folder, there will also be resource folders created for any plugins that don't yet have them.
+When the program is run from command line, it will set up standard folders in the directory it is in like `plugins` and `libs`. Within the plugin folder, there will also be resource folders created for any plugins that don't yet have them. The `libs` folder holds [shared libraries](Plugins#shared-libraries) that plugins use, which are loaded before the plugins.
+
+A typical application folder looks like this:
+
+```
+Ikala-Core-1.0.0.jar
+libs/      shared libraries like LWJGL, including native jars
+plugins/   plugin jars, and their resource folders
+```

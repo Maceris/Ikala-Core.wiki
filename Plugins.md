@@ -90,6 +90,7 @@ This file contains several pieces of information necessary to properly load and 
 | authors           | List<String> | No        | A list of authors of the plugin, used to give credit to developers             | [Maceris, Boddypen]                     |
 | dependencies      | List<String> | No        | A list of plugins this plugin requires in order to run                         | [example, Second-Example]               |
 | description       | String       | No        | The short human-friendly description of what the plugin does                   | A console for viewing logs              |
+| libraries         | List<String> | No        | A list of [shared libraries](#shared-libraries) this plugin requires, without versions | [lwjgl, lwjgl-glfw, joml]        |
 | soft-dependencies | List<String> | No        | A list of dependencies that are desired but not required to run                | [Ikala-Permissions]                     |
 
 The version is kept exactly, including any pre-release or build information such as `1.0.0-rc.1` or `1.0.0+build.5`. Pre-release versions count as older than the release, so upgrading from `1.0.0-rc.1` to `1.0.0` works as expected. The version must be read as a string, so a value that YAML would read as a number needs quotes.
@@ -136,18 +137,69 @@ By default, plugins are enabled automatically after they are loaded, in load ord
 Each plugin has its own class loader, which looks for classes and resources in this order:
 
 1. The Java platform, so plugins can't replace JDK classes.
-2. The plugin's own jar, which takes precedence over everything below.
-3. The engine and its libraries.
-4. The jars of the plugins it lists as `dependencies` or `soft-dependencies`, including any libraries bundled in those jars. Soft dependencies are only visible while they are loaded.
+2. The [shared libraries](#shared-libraries), so every plugin uses the same copy of them. If the plugin jar also contains a library's classes, they are ignored and a warning is logged.
+3. The plugin's own jar, which takes precedence over everything below.
+4. The engine and its libraries.
+5. The jars of the plugins it lists as `dependencies` or `soft-dependencies`, including any libraries bundled in those jars. Soft dependencies are only visible while they are loaded.
 
 A plugin can't see classes from plugins it doesn't list. This isn't transitive, so if your plugin uses classes from a dependency's dependency, list that plugin as a dependency too.
 
-Plugins can bundle their own libraries. If two plugins bundle a class with the same name, each one gets its own copy. If a plugin should use a library that another plugin bundles, for example LWJGL from Ikala-Graphics, depend on that plugin instead of bundling it again.
+Plugins can still bundle their own libraries, as long as nothing else needs to share them. If two plugins bundle a class with the same name, each one gets its own copy. Libraries that are used by more than one plugin, or that load native code, should be [shared libraries](#shared-libraries) instead.
 
-Engine code that needs to find any plugin's classes by name can use the thread context class loader, which can see the engine and every loaded plugin.
+Engine code that needs to find any plugin's classes by name can use the thread context class loader, which can see the engine, the shared libraries, and every loaded plugin.
+
+## Shared libraries
+Third party libraries that plugins use, like LWJGL or JOML, can be put in the `libs` folder next to the `plugins` folder instead of inside plugin jars. The launcher loads every jar in that folder before loading plugins. They are all loaded by one class loader that sits between the engine and the plugins, so every plugin can see every shared library, and the libraries can see the engine.
+
+Shared libraries are never unloaded, which is what allows plugins that use native code to be reloaded. The JVM only lets one class loader hold a native library, and only releases it once that class loader is garbage collected. If a plugin bundled a library like LWJGL, reloading the plugin would create a new class loader that tries to load the same native library again, and fails with an `UnsatisfiedLinkError` saying it is already loaded in another classloader. Since shared libraries live as long as the Plugin Manager, plugins that use them can be reloaded freely, and libraries are only ever initialized once. That also means any global state in a library, like GLFW being initialized, stays around while plugins are reloaded.
+
+### Naming and versions
+Libraries are identified by their jar file name without the version. For example, `lwjgl-glfw-3.4.2.jar` is the `lwjgl-glfw` library. Jars with native code, like `lwjgl-3.4.2-natives-windows.jar`, are tracked separately from the main jar so they don't conflict with it, but are still part of the `lwjgl` library.
+
+Only one version of each library can be loaded, since everything shares it. If a second version shows up, it is skipped with a warning. Jars in a folder are added in file name order, so the same version is used every time. Changing which version of a library is used requires a restart.
+
+### Requiring libraries
+Plugins can list the libraries they need in the `libraries` tag of their `plugin.yml`, by name and without versions:
+
+```yaml
+libraries: [joml, lwjgl, lwjgl-glfw, lwjgl-opengl]
+```
+
+If any of them are missing, the plugin is not loaded and the missing libraries are logged, along with any plugins that depend on it. This is just a check, since plugins can see every shared library whether they list it or not, but it gives a clear error instead of a `NoClassDefFoundError` partway through enabling. Native jars are platform specific, so only list the main library name.
+
+### Adding libraries at runtime
+Libraries can be added while the program is running, but not removed.
+
+* `loadAllLibraries(String folder)` adds every jar in a folder that hasn't been added yet. The folder is remembered, and if a plugin being loaded requires a library we don't have, the folders are checked again first. So you can drop a jar in the `libs` folder and then load the plugin that needs it.
+* `loadLibrary(File jar)` adds a single jar, and returns `true` if it was added or the same version already was.
+* `getLibraryClassLoader()` returns the class loader for shared libraries, which can list the library names that have been added.
+
+The library jars are closed when the Plugin Manager is destroyed.
+
+### Building plugins with shared libraries
+Plugins should not include shared libraries in their jar. Plugin builds can collect their libraries, including natives, into a folder for the application to copy into its `libs` folder. For example, with Gradle:
+
+```groovy
+configurations {
+	library
+}
+
+dependencies {
+	implementation "org.lwjgl:lwjgl:${lwjglVersion}"
+	library "org.lwjgl:lwjgl:${lwjglVersion}"
+	library "org.lwjgl:lwjgl:${lwjglVersion}:natives-windows"
+}
+
+tasks.register('collectLibraries', Copy) {
+	from configurations.library
+	into layout.buildDirectory.dir('libraries')
+}
+```
+
+The application build then copies the output of every plugin's `collectLibraries` task into `libs`.
 
 ## Commands
-Plugin commands can be registered with the `registerCommand(String command, Consumer<List<String>> callback, String owner)` method, where the owner is the name of the plugin registering it, and unregistered by command with `unregisterCommand(String command)` or by plugin with `unregisterPluginCommands(String owner)`. These commands are Strings that have some behavior associated with them. For example, the Plugin Manager might (does, in EN_US) register commands like `enable`, `reload`, or `help`. These commands may or may not have arguments, which are passed to the callback.
+Plugin commands can be registered with the `registerCommand(String command, Consumer<List<String>> callback, String owner)` method, where the owner is the name of the plugin registering it, and unregistered by command with `unregisterCommand(String command)` or by plugin with `unregisterPluginCommands(String owner)`. These commands are Strings that have some behavior associated with them. For example, the Plugin Manager might (does, in EN_US) register commands like `enable`, `reload`, or `help`, as well as `libraries` to list the shared libraries and `loadlibraries` to add any new jars from the `libs` folder. These commands may or may not have arguments, which are passed to the callback.
 
 Command names are case-insensitive, and each command can only be registered once (regardless of arguments or case). A plugin's commands are removed automatically when it is unloaded.
 
